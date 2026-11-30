@@ -43,6 +43,7 @@ async def async_get_config_entry_diagnostics(
                 "features": device.features,
                 "custom_features": device.custom_features,
                 "data": device.data,
+                "plant_settings": getattr(device, "plant_settings", None),
                 "menu_items": getattr(device, "menu_items", None),
                 "bus_errors": device.bus_errors,
                 "consumptions_sequences": device.consumptions_sequences,

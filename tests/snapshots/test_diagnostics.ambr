@@ -572,6 +572,7 @@
         'isIntensiveLogsActive': False,
         'oldestMonth': 'January 2025',
       }),
+      'plant_settings': None,
       'system_type': 'GALEVO',
       'whe_model_type': 0,
       'whe_type': 'Unknown',
