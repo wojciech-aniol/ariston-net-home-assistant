@@ -21,6 +21,8 @@ from ariston_net_api.const import (
     MeteringPeriod,
     MeteringSeries,
     MeteringTab,
+    NuosSplitHpState,
+    NuosSplitProperties,
     PropertyType,
     SlpDeviceSettings,
     SystemType,
@@ -44,6 +46,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import (
     ATTR_ERRORS,
+    ATTR_RAW_HP_STATE,
     BUS_ERRORS_COORDINATOR,
     ENERGY_COORDINATOR,
     EXTRA_STATE_ATTRIBUTE,
@@ -97,6 +100,12 @@ def _is_not_hybrid(device: Any) -> bool:
     """Return True if the plant has no gas boiler next to the heat pump."""
     # A hybrid's heat produced may hold the boiler's heat, so its COP means nothing.
     return device.features.get(DeviceFeatures.HYBRID_SYS) is not True
+
+
+def _hp_state(entity: Any) -> str | None:
+    """Return the heat pump state as an enum option, None when unknown."""
+    text = entity.device.hp_state_text
+    return text.lower() if text else None
 
 
 def _is_metering_on(entity: Any) -> bool:
@@ -656,6 +665,24 @@ ARISTON_SENSOR_TYPES: list[AristonSensorEntityDescription] = [
         state_class=SensorStateClass.MEASUREMENT,
         get_native_value=lambda entity: entity.device.water_heater_heating_rate,
         native_unit_of_measurement="",
+        system_types=[SystemType.VELIS],
+        whe_types=[WheType.NuosSplit],
+    ),
+    AristonSensorEntityDescription(
+        key=NuosSplitProperties.HP_STATE,
+        name=f"{NAME} heat pump state",
+        translation_key="heat_pump_state",
+        device_class=SensorDeviceClass.ENUM,
+        options=[state.name.lower() for state in NuosSplitHpState],
+        entity_category=EntityCategory.DIAGNOSTIC,
+        get_native_value=_hp_state,
+        get_is_supported=lambda device: device.hp_state_value is not None,
+        extra_states=[
+            {
+                EXTRA_STATE_ATTRIBUTE: ATTR_RAW_HP_STATE,
+                EXTRA_STATE_DEVICE_METHOD: lambda entity: entity.device.hp_state_value,
+            }
+        ],
         system_types=[SystemType.VELIS],
         whe_types=[WheType.NuosSplit],
     ),

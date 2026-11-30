@@ -142,6 +142,9 @@
       "heating_rate": {
         "default": "mdi:chart-line"
       },
+      "heat_pump_state": {
+        "default": "mdi:heat-pump-outline"
+      },
       "errors_count": {
         "default": "mdi:alert-outline"
       },

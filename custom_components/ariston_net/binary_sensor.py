@@ -10,6 +10,7 @@ from ariston_net_api.const import (
     DeviceFeatures,
     DeviceProperties,
     EvoLydosDeviceProperties,
+    NuosSplitProperties,
     SystemType,
     WheType,
 )
@@ -124,6 +125,16 @@ ARISTON_BINARY_SENSOR_TYPES: list[AristonBinarySensorEntityDescription] = [
             WheType.LydosHybrid,
             WheType.Andris2,
         ],
+    ),
+    # Nuos Split has no antiLeg; its heat pump state shows the cycle.
+    AristonBinarySensorEntityDescription(
+        key=NuosSplitProperties.HP_STATE,
+        name=f"{NAME} anti-legionella cycle",
+        translation_key="anti_legionella_cycle",
+        get_is_on=lambda entity: entity.device.is_antileg,
+        get_is_supported=lambda device: device.hp_state_value is not None,
+        system_types=[SystemType.VELIS],
+        whe_types=[WheType.NuosSplit],
     ),
 ]
 

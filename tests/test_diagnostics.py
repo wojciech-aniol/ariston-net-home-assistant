@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+from typing import Any
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.json import JSONEncoder
+import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from syrupy.assertion import SnapshotAssertion
 
@@ -25,6 +27,18 @@ async def test_diagnostics_match_snapshot(
     diagnostics = await async_get_config_entry_diagnostics(hass, init_full_integration)
 
     assert diagnostics == snapshot
+
+
+@pytest.mark.parametrize("device_type", ["nuos"])
+async def test_diagnostics_hold_velis_plant_settings(
+    hass: HomeAssistant,
+    device_data: dict[str, Any],
+    init_integration: MockConfigEntry,
+) -> None:
+    """Test diagnostics of a VELIS device hold its plant settings."""
+    diagnostics = await async_get_config_entry_diagnostics(hass, init_integration)
+
+    assert diagnostics["device"]["plant_settings"] == device_data["plant_settings"]
 
 
 async def test_diagnostics_hide_personal_data(

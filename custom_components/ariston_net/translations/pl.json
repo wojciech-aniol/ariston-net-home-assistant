@@ -255,6 +255,16 @@
       "heating_rate": {
         "name": "Szybkość grzania"
       },
+      "heat_pump_state": {
+        "name": "Stan pompy ciepła",
+        "state": {
+          "lockout": "Blokada",
+          "idle": "Postój",
+          "heating": "Grzanie",
+          "antilegionella": "Cykl antylegionella",
+          "antifreeze": "Ochrona przed zamarzaniem"
+        }
+      },
       "errors_count": {
         "name": "Błędy magistrali"
       },
