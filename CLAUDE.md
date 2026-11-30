@@ -79,8 +79,9 @@ Save context: `sensor.py` has 600+ lines of descriptions, so grep it. Of `transl
   got no release by mistake, re-run its "Auto release" run (`gh run rerun <id>`).
 - PR titles become the release notes, so write them for users. To ship several PRs as one
   release, label all but the last `no-release`.
-- `bump-library.yml` runs every hour. When PyPI has a newer `ariston-net-api` than the pin and no
-  open PR pins it yet, it opens a PR that bumps `manifest.json` and `requirements_test.txt`, runs
-  the tests, then merges it and starts "Auto release" (a patch). If the tests fail, the PR stays
-  open for a fix; a newer version closes it. Closing a bot PR skips that version. Scheduled runs
-  use the workflow from `main`.
+- `bump-library.yml` runs every hour. When PyPI or the library's latest release tag has a newer
+  `ariston-net-api` than the pin (PyPI's JSON can lag behind a release) and no open PR pins it
+  yet, it waits up to 10 minutes until pip can download that version. Then it opens a PR that
+  bumps `manifest.json` and `requirements_test.txt`, runs the tests, then merges it and starts
+  "Auto release" (a patch). If the tests fail, the PR stays open for a fix; a newer version
+  closes it. Closing a bot PR skips that version. Scheduled runs use the workflow from `main`.

@@ -31,8 +31,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          LIBRARY: ${{ github.repository_owner }}/python-ariston-net-api
         run: |
-          latest=$(curl -fsS https://pypi.org/pypi/ariston-net-api/json | jq -r .info.version)
+          # PyPI's JSON can lag minutes behind a release, so also read the library's latest tag.
+          pypi=$(curl -fsS https://pypi.org/pypi/ariston-net-api/json | jq -r .info.version)
+          tag=$(gh release view --repo "$LIBRARY" --json tagName --jq .tagName || true)
+          latest=$(printf '%s\n' "$pypi" "${tag:-$pypi}" | sort -V | tail -n 1)
           pin=$(jq -r '.requirements[] | capture("^ariston-net-api==(?<v>.+)$").v' \
             custom_components/ariston_net/manifest.json)
           if [ "$(printf '%s\n' "$pin" "$latest" | sort -V | tail -n 1)" = "$pin" ]; then
@@ -51,7 +55,16 @@ jobs:
               exit 0
             fi
           done
-          echo "version=$latest" >> "$GITHUB_OUTPUT"
+          # The tests install from pip's index, which can lag too.
+          for _ in $(seq 10); do
+            if python3 -m pip download --quiet --no-deps --no-cache-dir --ignore-requires-python \
+              --dest "$RUNNER_TEMP/pypi-check" "ariston-net-api==$latest"; then
+              echo "version=$latest" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 60
+          done
+          echo "pip cannot get ariston-net-api $latest yet; the next run tries again."
       - name: Open the PR
         id: pr
         if: steps.check.outputs.version
