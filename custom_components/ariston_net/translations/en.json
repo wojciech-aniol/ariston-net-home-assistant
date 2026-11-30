@@ -311,6 +311,16 @@
       "heating_rate": {
         "name": "Heating rate"
       },
+      "heat_pump_state": {
+        "name": "Heat pump state",
+        "state": {
+          "lockout": "Lockout",
+          "idle": "Idle",
+          "heating": "Heating",
+          "antilegionella": "Anti-legionella",
+          "antifreeze": "Antifreeze"
+        }
+      },
       "errors_count": {
         "name": "Bus errors"
       },

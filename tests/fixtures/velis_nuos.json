@@ -1,0 +1,26 @@
+{
+  "features": {},
+  "plant_data": {
+    "on": true,
+    "mode": 2,
+    "waterTemp": 57.0,
+    "comfortTemp": 62.0,
+    "reducedTemp": 40.0,
+    "procReqTemp": 62.0,
+    "opMode": 0,
+    "holidayUntil": null,
+    "boostOn": false,
+    "hpState": 1
+  },
+  "plant_settings": {
+    "SlpAntilegionellaOnOff": true,
+    "SlpMaxSetpointTemperature": 75.0,
+    "SlpMaxSetpointTemperatureMin": 40.0,
+    "SlpMaxSetpointTemperatureMax": 75.0,
+    "SlpMinSetpointTemperature": 40.0,
+    "SlpMinSetpointTemperatureMin": 40.0,
+    "SlpMinSetpointTemperatureMax": 60.0,
+    "SlpPreHeatingOnOff": false,
+    "SlpHeatingRate": 1.0
+  }
+}

@@ -33,6 +33,7 @@ ATTR_ECONOMY_TEMP: Final[str] = "economy_temp"
 ATTR_HOLIDAY: Final[str] = "holiday"
 ATTR_ZONE: Final[str] = "zone_number"
 ATTR_ERRORS: Final[str] = "errors"
+ATTR_RAW_HP_STATE: Final[str] = "raw_hp_state"
 
 EXTRA_STATE_ATTRIBUTE: Final[str] = "Attribute"
 EXTRA_STATE_DEVICE_METHOD: Final[str] = "DeviceMethod"

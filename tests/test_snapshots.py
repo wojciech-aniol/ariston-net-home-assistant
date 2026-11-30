@@ -41,7 +41,7 @@ DEVICE_TYPE_PLATFORMS: dict[str, tuple[Platform, ...]] = {
         Platform.SWITCH,
     ),
     **dict.fromkeys(
-        ["evo2", "andris2", "lux", "lux2"],
+        ["evo2", "andris2", "lux", "lux2", "nuos"],
         (
             Platform.BINARY_SENSOR,
             Platform.NUMBER,

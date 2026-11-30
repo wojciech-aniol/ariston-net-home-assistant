@@ -49,6 +49,7 @@ DEVICE_TYPES: dict[str, tuple[dict[str, Any], str | None]] = {
     "andris2": ({"sys": 4, "wheType": 5, "name": "Velis"}, "velis_med"),
     "lux": ({"sys": 4, "wheType": 8, "name": "Velis"}, "velis_med"),
     "lux2": ({"sys": 4, "wheType": 7, "name": "Velis"}, "velis_med"),
+    "nuos": ({"sys": 4, "wheType": 4, "name": "Velis"}, "velis_nuos"),
 }
 
 FEATURES: dict[str, Any] = {
