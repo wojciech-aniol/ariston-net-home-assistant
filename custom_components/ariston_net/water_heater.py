@@ -126,7 +126,7 @@ class AristonWaterHeater(AristonEntity, WaterHeaterEntity):
         self._attr_unique_id = f"{self.device.gateway}-water_heater"
 
     @property
-    def current_temperature(self):
+    def native_current_temperature(self):
         """Return the temperature."""
         return self.device.water_heater_current_temperature
 
@@ -136,7 +136,7 @@ class AristonWaterHeater(AristonEntity, WaterHeaterEntity):
         return self.device.water_heater_minimum_temperature
 
     @property
-    def target_temperature(self):
+    def native_target_temperature(self):
         """Return the temperature we try to reach."""
         return self.device.water_heater_target_temperature
 
@@ -151,9 +151,15 @@ class AristonWaterHeater(AristonEntity, WaterHeaterEntity):
         return 1 / 10**self.device.water_heater_temperature_decimals
 
     @property
-    def temperature_unit(self):
+    def native_temperature_unit(self):
         """Return the unit of measurement."""
         return self.device.water_heater_temperature_unit
+
+    # HA before 2026.11 reads the old names.
+    # Remove them when the minimum HA is 2026.11.
+    temperature_unit = native_temperature_unit
+    current_temperature = native_current_temperature
+    target_temperature = native_target_temperature
 
     @property
     def supported_features(self) -> int:
@@ -200,7 +206,9 @@ class AristonWaterHeater(AristonEntity, WaterHeaterEntity):
             self.device.whe_type is WheType.Lux
             and self.device.water_heater_mode_value == LuxPlantMode.BOOST.value
         )
-        if not lux_boost and self._is_unchanged(temperature, self.target_temperature):
+        if not lux_boost and self._is_unchanged(
+            temperature, self.native_target_temperature
+        ):
             return
         await self.device.async_set_water_heater_temperature(temperature)
         self.async_write_ha_state()
