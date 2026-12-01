@@ -8,7 +8,7 @@ from unittest.mock import MagicMock
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.ariston_net.const import ATTR_RAW_HP_STATE
 

@@ -16,7 +16,7 @@ paths:
   mapping from a service to a library call, replace that device method with `AsyncMock` (see
   `tests/test_select.py`).
 - Entity lists and states: `snapshot_platform(hass, entity_registry, snapshot, entry.entry_id)` from
-  `pytest_homeassistant_custom_component.common`. Snapshots go to `tests/snapshots/`.
+  `pytest_homeassistant.common`. Snapshots go to `tests/snapshots/`.
 - Time: the `freezer` fixture with `async_fire_time_changed`. No sleeps, no real network.
 - One behaviour per test, named `test_<subject>_<expected result>`, with a one-line docstring. Use
   `pytest.mark.parametrize` for tables of cases.
