@@ -121,7 +121,7 @@ class AristonThermostat(AristonEntity, ClimateEntity):
         self._attr_unique_id = f"{self.device.gateway}_{zone}"
 
     @property
-    def temperature_unit(self) -> str:
+    def native_temperature_unit(self) -> str:
         """Return the temperature units for the device."""
         return self.device.get_measured_temp_unit(self.zone)
 
@@ -146,14 +146,20 @@ class AristonThermostat(AristonEntity, ClimateEntity):
         return self.device.get_target_temp_step(self.zone)
 
     @property
-    def current_temperature(self) -> float:
+    def native_current_temperature(self) -> float:
         """Return the reported current temperature for the device."""
         return self.device.get_measured_temp_value(self.zone)
 
     @property
-    def target_temperature(self) -> float:
+    def native_target_temperature(self) -> float:
         """Return the target temperature for the device."""
         return self.device.get_target_temp_value(self.zone)
+
+    # HA before 2026.11 reads the old names.
+    # Remove them when the minimum HA is 2026.11.
+    temperature_unit = native_temperature_unit
+    current_temperature = native_current_temperature
+    target_temperature = native_target_temperature
 
     @property
     def supported_features(self) -> int:

@@ -17,11 +17,13 @@ import pytest
 from pytest_homeassistant.common import MockConfigEntry
 import yaml
 
+from custom_components.ariston_net.climate import AristonThermostat
 from custom_components.ariston_net.const import DOMAIN, EXTRA_STATE_ATTRIBUTE
 from custom_components.ariston_net.sensor import (
     AristonSensor,
     AristonSensorEntityDescription,
 )
+from custom_components.ariston_net.water_heater import AristonWaterHeater
 
 from .conftest import CLOUD_DEVICE, GATEWAY, runtime_data, setup_integration
 
@@ -293,6 +295,17 @@ def test_platform_parallel_updates(platform: str, expected: int) -> None:
     module = importlib.import_module(f"custom_components.ariston_net.{platform}")
 
     assert expected == module.PARALLEL_UPDATES
+
+
+@pytest.mark.parametrize("entity_class", [AristonThermostat, AristonWaterHeater])
+@pytest.mark.parametrize(
+    "name", ["temperature_unit", "current_temperature", "target_temperature"]
+)
+def test_temperature_names_alias_native_names(entity_class: type, name: str) -> None:
+    """Test the old names are the native ones, so HA 2026.11 logs no warning."""
+    members = vars(entity_class)
+
+    assert members[name] is members[f"native_{name}"]
 
 
 @pytest.mark.parametrize(
