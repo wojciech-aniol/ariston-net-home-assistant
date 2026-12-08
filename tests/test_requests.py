@@ -164,6 +164,34 @@ async def test_velis_poll_requests(
     assert cloud_requests(api) == expected
 
 
+@pytest.mark.parametrize("device_type", ["nuos"])
+async def test_nuos_poll_requests(
+    hass: HomeAssistant, api: MagicMock, init_integration: MockConfigEntry
+) -> None:
+    """Test a Nuos poll reads only its state while the power sensor is disabled."""
+    api.reset_mock()
+
+    await runtime_data(hass).coordinator.async_refresh()
+
+    assert cloud_requests(api) == {"async_get_velis_plant_data": 1}
+
+
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
+@pytest.mark.parametrize("device_type", ["nuos"])
+async def test_nuos_power_sensor_poll_requests(
+    hass: HomeAssistant, api: MagicMock, init_integration: MockConfigEntry
+) -> None:
+    """Test the enabled power sensor costs one more request per poll."""
+    api.reset_mock()
+
+    await runtime_data(hass).coordinator.async_refresh()
+
+    assert cloud_requests(api) == {
+        "async_get_velis_plant_data": 1,
+        "async_get_menu_items": 1,
+    }
+
+
 # Stands for the value the entity shows now.
 CURRENT = object()
 # Where the state holds that value: an attribute, or None for the state itself.

@@ -135,6 +135,7 @@ async def test_device_type_has_entities_on_its_platforms(
     )
 
 
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
 @pytest.mark.parametrize(
     ("device_type", "platform"),
     [

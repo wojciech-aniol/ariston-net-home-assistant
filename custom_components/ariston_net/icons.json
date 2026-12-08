@@ -145,6 +145,9 @@
       "heat_pump_state": {
         "default": "mdi:heat-pump-outline"
       },
+      "power_consumption_raw": {
+        "default": "mdi:flash"
+      },
       "errors_count": {
         "default": "mdi:alert-outline"
       },

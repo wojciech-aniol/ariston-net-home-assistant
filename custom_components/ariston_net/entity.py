@@ -30,6 +30,8 @@ class AristonBaseEntityDescription(EntityDescription):
     zone: bool = False
     # Checked once at setup with the device; False skips the entity.
     get_is_supported: Callable[[Any], bool] | None = None
+    # Data the coordinator reads only while an enabled entity asks for it.
+    coordinator_context: Any = None
 
 
 def is_entity_supported(
@@ -65,7 +67,7 @@ class AristonEntity(CoordinatorEntity[DeviceDataUpdateCoordinator], ABC):
         unique_id_name: str | None = None,
     ) -> None:
         """Initialize the entity."""
-        super().__init__(coordinator)
+        super().__init__(coordinator, context=description.coordinator_context)
 
         self.device = coordinator.device
         self.entity_description = description

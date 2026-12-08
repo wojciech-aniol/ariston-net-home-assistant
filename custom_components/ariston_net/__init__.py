@@ -130,7 +130,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: AristonConfigEntry) -> b
             device,
             scan_interval_seconds,
             COORDINATOR,
-            velis_update_state(device)
+            velis_update_state(device, lambda: coordinator.async_contexts())
             if isinstance(device, AristonVelisBaseDevice)
             else device.async_update_state,
         )

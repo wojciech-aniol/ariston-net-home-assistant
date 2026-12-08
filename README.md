@@ -96,6 +96,11 @@ The commit messages list what was skipped from each pull request and why.
   idle. HEAT or AUTO from off picks "Heating only" (no hot water) when the plant has it. Zones
   without mode options work.
 - Binary sensor "Heat pump" on BSB devices that send the heat pump state.
+- Sensor "Power consumption (raw)" (Nuos Split water heaters), disabled by default: cloud menu
+  item 358, without a unit. A Nuos Plus S2 sends 0 when idle, 500 while the heat pump heats and
+  1800 while the heating element heats too. It looks like a fixed number for each heating source,
+  not a measurement. While the sensor is enabled, each state update sends one more cloud request,
+  and the sensor is unknown until the first update after a start.
 - Water heater on and off show the new state at once, also on the VELIS power switch.
 - An error from the bus errors endpoint no longer stops the setup.
 - Energy sensors are added when the energy data first loads after a failed start.
