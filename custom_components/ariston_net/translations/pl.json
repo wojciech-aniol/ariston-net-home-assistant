@@ -36,6 +36,13 @@
           "enable_bus_errors": "Pobieraj błędy magistrali",
           "bus_errors_scan_interval": "Interwał skanowania błędów magistrali"
         },
+        "data_description": {
+          "scan_interval": "Jak często odczytywać stan urządzenia, w sekundach. Ustaw co najmniej {scan_interval_min}: chmura Ariston blokuje konta, które pytają zbyt często.",
+          "enable_energy": "Odczytuj z chmury zużycie energii i wytworzone ciepło. Wyłącz, aby wysyłać mniej zapytań.",
+          "energy_scan_interval": "Jak często odczytywać zużycie energii i wytworzone ciepło, w minutach. Ustaw co najmniej {energy_scan_interval_min}: chmura Ariston blokuje konta, które pytają zbyt często. Ustaw mniej niż 120: czujniki zużycia czytają tylko ostatnie 2 godziny, więc przy dłuższym interwale gubią dane.",
+          "enable_bus_errors": "Odczytuj z chmury listę błędów urządzenia. Wyłącz, aby wysyłać mniej zapytań.",
+          "bus_errors_scan_interval": "Jak często odczytywać listę błędów, w sekundach. Ustaw co najmniej {bus_errors_scan_interval_min}: chmura Ariston blokuje konta, które pytają zbyt często."
+        },
         "title": "Konfiguruj Ariston NET"
       }
     }

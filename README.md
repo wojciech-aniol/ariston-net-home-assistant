@@ -166,7 +166,8 @@ Home Assistant.
   (**Configure** in the integration options, where you can also turn off energy and bus errors
   polling). The Ariston cloud throttles accounts (HTTP 429 and 500), so do not poll more often.
   The options take at least 60 s for state and bus errors and 15 min for energy, and at most
-  one day.
+  one day. Keep energy under 120 min: the energy use sensors read only the last 2 hours of use,
+  so a longer interval loses data.
   Every other integration that uses the same account adds to the load.
 - Cloud errors: when the cloud refuses the saved password, Home Assistant asks for the new one
   (under **Settings → Devices & services**; it asks only for the password). Other
