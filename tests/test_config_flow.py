@@ -750,7 +750,9 @@ async def test_options_flow_shows_limits_and_unit(
     assert placeholders[f"{option}_max"] == str(maximum)
 
 
-@pytest.mark.parametrize("path", ["strings.json", "translations/en.json"])
+@pytest.mark.parametrize(
+    "path", ["strings.json", "translations/en.json", "translations/pl.json"]
+)
 def test_options_texts_use_sent_placeholders(path: str) -> None:
     """Test the options texts use only placeholders the form sends."""
     texts = json.loads((INTEGRATION_DIR / path).read_text())["options"]
