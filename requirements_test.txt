@@ -1,4 +1,4 @@
-ariston-net-api==0.21.5
+ariston-net-api==0.21.6
 pytest-cov==7.1.0
 pytest-homeassistant==2026.11.3
 ruff==0.17.2
