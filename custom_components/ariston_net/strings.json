@@ -321,6 +321,9 @@
           "antifreeze": "Antifreeze"
         }
       },
+      "power_consumption_raw": {
+        "name": "Power consumption (raw)"
+      },
       "errors_count": {
         "name": "Bus errors"
       },

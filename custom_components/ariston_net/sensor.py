@@ -22,6 +22,7 @@ from ariston_net_api.const import (
     MeteringSeries,
     MeteringTab,
     NuosSplitHpState,
+    NuosSplitMenuItem,
     NuosSplitProperties,
     PropertyType,
     SlpDeviceSettings,
@@ -106,6 +107,12 @@ def _hp_state(entity: Any) -> str | None:
     """Return the heat pump state as an enum option, None when unknown."""
     text = entity.device.hp_state_text
     return text.lower() if text else None
+
+
+def _power_consumption(entity: Any) -> int | None:
+    """Return the power consumption value, a whole number in the cloud."""
+    value = entity.device.power_consumption_value
+    return None if value is None else round(value)
 
 
 def _is_metering_on(entity: Any) -> bool:
@@ -683,6 +690,19 @@ ARISTON_SENSOR_TYPES: list[AristonSensorEntityDescription] = [
                 EXTRA_STATE_DEVICE_METHOD: lambda entity: entity.device.hp_state_value,
             }
         ],
+        system_types=[SystemType.VELIS],
+        whe_types=[WheType.NuosSplit],
+    ),
+    AristonSensorEntityDescription(
+        key=str(NuosSplitMenuItem.POWER_CONSUMPTION),
+        name=f"{NAME} power consumption value",
+        translation_key="power_consumption_raw",
+        state_class=SensorStateClass.MEASUREMENT,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        # Each state poll then sends one more request.
+        entity_registry_enabled_default=False,
+        coordinator_context=NuosSplitMenuItem.POWER_CONSUMPTION,
+        get_native_value=_power_consumption,
         system_types=[SystemType.VELIS],
         whe_types=[WheType.NuosSplit],
     ),

@@ -265,6 +265,9 @@
           "antifreeze": "Ochrona przed zamarzaniem"
         }
       },
+      "power_consumption_raw": {
+        "name": "Pobór mocy (wartość surowa)"
+      },
       "errors_count": {
         "name": "Błędy magistrali"
       },

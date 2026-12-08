@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Awaitable, Callable, Mapping
+from collections.abc import Awaitable, Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import timedelta
 import logging
@@ -11,6 +11,7 @@ from typing import Any
 
 from ariston_net_api.ariston_api import ConnectionException
 from ariston_net_api.base_device import AristonBaseDevice
+from ariston_net_api.const import NuosSplitMenuItem
 from ariston_net_api.velis_base_device import AristonVelisBaseDevice
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_SCAN_INTERVAL
@@ -81,16 +82,45 @@ def interval_option(options: Mapping[str, Any], key: str) -> int:
 
 def velis_update_state(
     device: AristonVelisBaseDevice,
+    entity_contexts: Callable[[], Iterable[Any]],
 ) -> Callable[[], Awaitable[None]]:
     """Return a state update that also reads the settings every Nth poll.
 
     The settings come from a second request. Its failure keeps the old settings.
+    The menu items of a Nuos Split are one more request on each poll, sent only
+    while an enabled entity asks for them.
     """
     polls = 0
+    menu_items_failed = False
+
+    async def async_update_menu_items() -> None:
+        nonlocal menu_items_failed
+        try:
+            await device.async_update_menu_items()
+        except CLOUD_ERRORS as error:
+            # Auth errors and 429 are for the coordinator.
+            if isinstance(error, ConnectionException) and classify_error(error) in (
+                CloudErrorKind.AUTH,
+                CloudErrorKind.RATE_LIMIT,
+            ):
+                raise
+            # An old value could show heating that has stopped.
+            device.menu_items = []
+            if not menu_items_failed:
+                _LOGGER.warning(
+                    "Could not read the menu items of %s: %s",
+                    device.name,
+                    describe_error(error),
+                )
+            menu_items_failed = True
+        else:
+            menu_items_failed = False
 
     async def async_update() -> None:
         nonlocal polls
         await device.async_update_state()
+        if NuosSplitMenuItem.POWER_CONSUMPTION in entity_contexts():
+            await async_update_menu_items()
         polls += 1
         if polls % SETTINGS_EVERY_POLLS:
             return

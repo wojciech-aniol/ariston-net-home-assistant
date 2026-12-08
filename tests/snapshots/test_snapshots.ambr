@@ -6816,6 +6816,59 @@
     'state': '1.0',
   })
 # ---
+# name: test_device_type_entities_match_snapshot[nuos-sensor][sensor.velis_power_consumption_raw-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('ariston_net', 'SN0001')]>,
+    'disabled_by': None,
+    'domain': 'sensor',
+    'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
+    'entity_id': 'sensor.velis_power_consumption_raw',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Power consumption (raw)',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Power consumption (raw)',
+    'platform': 'ariston_net',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'power_consumption_raw',
+    'unique_id': 'F0AD4E000001-Ariston NET power consumption value',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_device_type_entities_match_snapshot[nuos-sensor][sensor.velis_power_consumption_raw-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Velis Power consumption (raw)',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.velis_power_consumption_raw',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
 # name: test_device_type_entities_match_snapshot[nuos-sensor][sensor.velis_requested_temperature-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
